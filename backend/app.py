@@ -254,6 +254,9 @@ def getRecommendations():
             for album in results
         ]
         
+        # Exclude the chosen album so it isn't recommended to itself
+        albums = [a for a in albums if a["id"] != dataReleaseGroupId]
+        
         recommendations = recommender.recommend(
             genres,
             tags,

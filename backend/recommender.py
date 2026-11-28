@@ -2,6 +2,9 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
 def recommend(selectedGenres, selectedTags, albums):
+    if not albums:
+        return []
+
     #Tfidf it, to convert words into numbers
     texts = []
     for album in albums:
@@ -37,7 +40,7 @@ def recommend(selectedGenres, selectedTags, albums):
 
     similarIndices = scores.argsort()[::-1]
 
-    top_indices = similarIndices[1:19]
+    top_indices = similarIndices[:20]
 
     recommendation = []
 
